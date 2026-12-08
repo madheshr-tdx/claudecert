@@ -1,3 +1,4 @@
+import os
 """07-architecture/cost_optimization.py — Cost levers in priority order."""
 import anthropic
 

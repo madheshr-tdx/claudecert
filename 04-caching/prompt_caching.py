@@ -1,8 +1,9 @@
+import os
 """04-caching/prompt_caching.py — Prompt caching patterns and diagnostics."""
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 # A large, stable system prompt (must be ≥ ~1024 tokens to actually cache).
 STABLE_SYSTEM = "You are a technical writer.\n" + ("." * 4000)

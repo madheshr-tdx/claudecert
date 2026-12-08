@@ -1,9 +1,10 @@
+import os
 """02-tool-use/tool_runner.py — SDK Tool Runner (no manual loop needed)."""
 import anthropic
 from anthropic import Anthropic
 
 client = Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 
 # The @beta_tool decorator registers the function as a tool.

@@ -1,9 +1,10 @@
+import os
 """07-architecture/batch_processing.py — Message Batches API (50% cost reduction)."""
 import time
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 
 def run_batch(prompts: list[str]) -> dict[str, str]:

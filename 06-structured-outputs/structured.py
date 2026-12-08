@@ -1,9 +1,10 @@
+import os
 """06-structured-outputs/structured.py — Guaranteed JSON output via output_config."""
 import json
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 SCHEMA = {
     "type": "object",

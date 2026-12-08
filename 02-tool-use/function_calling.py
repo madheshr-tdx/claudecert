@@ -1,9 +1,10 @@
+import os
 """02-tool-use/function_calling.py — Manual tool-use loop."""
 import json
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 TOOLS = [
     {

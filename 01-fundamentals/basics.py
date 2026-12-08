@@ -1,8 +1,9 @@
+import os
 """01-fundamentals/basics.py — Messages API core concepts."""
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 
 def simple_request():

@@ -1,8 +1,9 @@
+import os
 """03-agents/manual_agent.py — Thinking + tool loop with effort control."""
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 TOOLS = [
     {

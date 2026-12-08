@@ -1,8 +1,9 @@
+import os
 """05-streaming/streaming.py — Streaming patterns for long outputs."""
 import anthropic
 
 client = anthropic.Anthropic()
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
 
 def stream_text(prompt: str):
