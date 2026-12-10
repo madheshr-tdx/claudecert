@@ -1,6 +1,6 @@
 # Claude Certified Architect — Study Repo
 
-Python examples organized by exam topic area.
+Python examples organized by exam topic area. See if this update goes. 
 
 ## Setup
 
