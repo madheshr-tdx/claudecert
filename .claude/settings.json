@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(gh pr create *)",
+            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"IMPORTANT: Invoke the /pr-description skill to generate the PR description. The body MUST include the lines: Author: Madheshwara Rajasekhar and Created: [run: date -u +%Y-%m-%d %H:%M:%S UTC]. Do not skip these fields.\"}}' ",
+            "statusMessage": "Checking PR description requirements..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git push *)",
+            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"A git push was just completed. If a PR should be created, invoke the /pr-description skill to generate a description that includes Author: Madheshwara Rajasekhar and the current timestamp.\"}}' ",
+            "statusMessage": "Checking post-push PR creation..."
+          }
+        ]
+      }
+    ]
+  }
+}
